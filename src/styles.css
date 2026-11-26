@@ -265,9 +265,108 @@ html {
   }
 }
 
+::selection {
+  background: rgb(82 39 255 / 0.55);
+  color: #fff;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 1.5rem -1px;
+  height: 1px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-soft) 30%, #fff);
+  transform-origin: left;
+  scale: 0 1;
+}
+
+/* Masque en anneau : seule la bordure de 1px s'allume autour du curseur */
+.spotlight-edge {
+  padding: 1px;
+  background: radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(255 255 255 / 0.4), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.link-sweep {
+  background: linear-gradient(currentColor 0 0) left 100% / 100% 1px no-repeat content-box;
+  transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-sweep:hover {
+  background-size: 0% 1px;
+  background-position-x: right;
+}
+
+@property --reveal {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@keyframes name-reveal {
+  from {
+    --reveal: -30%;
+    filter: blur(12px);
+  }
+}
+
+@keyframes grow-x {
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 -6vh;
+    filter: blur(6px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Balayage de gauche à droite via un masque plutôt qu'un split par lettre, qui casserait le crénage de Fraunces */
+  .hero-name {
+    mask-image: linear-gradient(100deg, #000 var(--reveal), transparent calc(var(--reveal) + 30%));
+    animation: name-reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .footer-cta {
+      animation: hero-recede linear both reverse;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+
+    .footer-name {
+      mask-image: linear-gradient(100deg, #000 var(--reveal), transparent calc(var(--reveal) + 30%));
+      animation: name-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 50%;
+    }
+
+    .hero-content {
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
   }
 }
 

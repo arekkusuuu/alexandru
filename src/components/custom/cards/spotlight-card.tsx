@@ -42,6 +42,10 @@ export const SpotlightCard = ({
 					background: `radial-gradient(300px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlightColor}, transparent 70%)`,
 				}}
 			/>
+			<div
+				className="spotlight-edge pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+				style={{ opacity: "var(--spot-opacity, 0)" }}
+			/>
 			{children}
 		</div>
 	);

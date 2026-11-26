@@ -42,43 +42,45 @@ export const HeroSection = () => {
 			<div className="absolute inset-0 bg-background/35" />
 			<div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
 
-			<p className="animate-fade-in relative text-xs font-semibold uppercase tracking-[0.22em] text-white/90">
-				{t("hero.subtitle")}
-			</p>
+			<div className="hero-content relative flex flex-col items-center gap-6">
+				<p className="animate-fade-in relative text-xs font-semibold uppercase tracking-[0.22em] text-white/90">
+					{t("hero.subtitle")}
+				</p>
 
-			<h1 className="animate-fade-in relative font-display text-[clamp(3.5rem,10vw,8rem)] font-bold leading-[0.95] tracking-tight text-white [animation-delay:80ms]">
-				Rusescu
-				<br />
-				Alexandru
-			</h1>
+				<h1 className="hero-name relative font-display text-[clamp(3.5rem,10vw,8rem)] font-bold leading-[0.95] tracking-tight text-white [animation-delay:80ms]">
+					Rusescu
+					<br />
+					Alexandru
+				</h1>
 
-			<p className="animate-fade-in relative max-w-sm text-[0.95rem] leading-relaxed text-white/90 [animation-delay:160ms]">
-				{t("hero.description")}
-			</p>
+				<p className="animate-fade-in relative max-w-sm text-[0.95rem] leading-relaxed text-white/90 [animation-delay:160ms]">
+					{t("hero.description")}
+				</p>
 
-			<div className="animate-fade-in relative mt-2 flex flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
-				<Button
-					asChild
-					size="lg"
-					className="rounded-full border-0 bg-white px-7 text-sm font-semibold hover:bg-white/90"
-				>
-					<a href="#projects">
-						{t("hero.cta_work")}
-						<ArrowRight className="ml-1 size-4" />
-					</a>
-				</Button>
-				<Button
-					asChild
-					size="lg"
-					variant="ghost"
-					className="rounded-full border border-white/40 px-7 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
-				>
-					<a href="#contact">{t("hero.cta_contact")}</a>
-				</Button>
-			</div>
+				<div className="animate-fade-in relative mt-2 flex flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
+					<Button
+						asChild
+						size="lg"
+						className="rounded-full border-0 bg-white px-7 text-sm font-semibold hover:bg-white/90"
+					>
+						<a href="#projects">
+							{t("hero.cta_work")}
+							<ArrowRight className="ml-1 size-4" />
+						</a>
+					</Button>
+					<Button
+						asChild
+						size="lg"
+						variant="ghost"
+						className="rounded-full border border-white/40 px-7 text-sm font-semibold text-white hover:bg-white/10 hover:text-white"
+					>
+						<a href="#contact">{t("hero.cta_contact")}</a>
+					</Button>
+				</div>
 
-			<div className="animate-fade-in relative -my-2 [animation-delay:320ms]">
-				<SocialLinks />
+				<div className="animate-fade-in relative -my-2 [animation-delay:320ms]">
+					<SocialLinks />
+				</div>
 			</div>
 		</section>
 	);

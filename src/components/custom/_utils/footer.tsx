@@ -42,18 +42,18 @@ export const Footer = () => {
 
 			<div className="relative z-10 mx-auto max-w-6xl px-6 pb-10 pt-40">
 				{/* main CTA */}
-				<div className="mb-20 mt-10 text-center">
+				<div className="footer-cta mb-20 mt-10 text-center">
 					<p className="mb-6 text-xs font-semibold uppercase tracking-[0.22em] text-white">
 						{t("footer.available")}
 					</p>
-					<h2 className="font-display text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.95] tracking-tight text-white">
+					<h2 className="footer-name font-display text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.95] tracking-tight text-white">
 						{t("footer.heading_1")}
 						<br />
 						{t("footer.heading_2")}
 					</h2>
 					<a
 						href="mailto:alexmonac13@gmail.com"
-						className="mt-8 inline-block p-2 text-sm font-semibold text-white underline underline-offset-4 transition-opacity duration-100 active:opacity-70"
+						className="link-sweep mt-8 inline-block p-2 text-sm font-semibold text-white transition-opacity duration-100 active:opacity-70"
 					>
 						alexmonac13@gmail.com
 					</a>

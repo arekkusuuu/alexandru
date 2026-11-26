@@ -32,11 +32,13 @@ export function useSectionReveal(sectionRef: RefObject<HTMLElement | null>) {
 			if (heading) {
 				gsap.fromTo(
 					heading.querySelectorAll(".line-inner"),
-					{ yPercent: 110 },
+					{ yPercent: 110, filter: "blur(10px)" },
 					{
 						yPercent: 0,
+						filter: "blur(0px)",
+						clearProps: "filter",
 						stagger: 0.08,
-						duration: 0.8,
+						duration: 0.9,
 						ease: "power4.out",
 						scrollTrigger: once(heading, "top 85%"),
 					},

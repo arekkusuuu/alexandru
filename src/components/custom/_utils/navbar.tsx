@@ -17,7 +17,8 @@ export const Navbar = () => {
 			>
 				{t("nav.skip")}
 			</a>
-			<nav className="material animate-fade-in mx-auto flex h-13 w-full max-w-6xl items-center rounded-full pr-2 pl-4 shadow-lg shadow-black/20 sm:pl-6">
+			<nav className="material animate-fade-in relative mx-auto flex h-13 w-full max-w-6xl items-center rounded-full pr-2 pl-4 shadow-lg shadow-black/20 sm:pl-6">
+				<span aria-hidden className="scroll-progress" />
 				<a
 					href="/#top"
 					className="font-display text-lg font-bold tracking-tight text-white no-underline sm:text-xl"
